@@ -1,1 +1,108 @@
-﻿/* Wishes - Loun Bora */
+﻿/* ===== WISHES (Loun Bora) ===== */
+
+#wishes {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--red), var(--dark-red));
+}
+
+.wishes-title {
+  font-size: 2.2rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+.wishes-hint {
+  color: var(--white);
+  margin-bottom: 35px;
+  font-size: 1rem;
+}
+
+.wishes-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+/* The card holds the 3D space */
+.wish-card {
+  width: 220px;
+  height: 260px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* The inner part is the one that turns */
+.wish-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+/* JavaScript adds this class when the card is clicked */
+.wish-card.flipped .wish-inner {
+  transform: rotateY(180deg);
+}
+
+.wish-front,
+.wish-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 4px solid var(--gold);
+  border-radius: 18px;
+  backface-visibility: hidden;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+/* Front: white card with red text */
+.wish-front {
+  background: var(--white);
+  color: var(--red);
+}
+
+.wish-icon {
+  font-size: 4rem;
+  margin-bottom: 12px;
+}
+
+.wish-front h3 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+/* Back: red card with white text, turned around */
+.wish-back {
+  background: var(--bright-red);
+  color: var(--white);
+  transform: rotateY(180deg);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.wish-back p {
+  margin: 0;
+}
+
+.wish-card:hover .wish-front {
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.9);
+}
+
+@media (max-width: 600px) {
+  .wish-card {
+    width: 100%;
+    max-width: 280px;
+  }
+}
