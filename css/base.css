@@ -1,0 +1,20 @@
+﻿:root {
+  --red: #b3001b;
+  --dark-red: #7a0012;
+  --bright-red: #e10600;
+  --gold: #f5c542;
+  --white: #fff8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: linear-gradient(180deg, var(--dark-red), var(--red));
+  color: var(--white);
+  min-height: 100vh;
+}
