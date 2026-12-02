@@ -1,1 +1,117 @@
-﻿/* Team and lights - Nith Phinat */
+﻿/* ===== TEAM AND LIGHTS (Nith Phinat) ===== */
+
+#team {
+  padding: 0 20px 50px;
+  text-align: center;
+  background: var(--dark-red);
+  border-top: 4px solid var(--gold);
+}
+
+/* ----- Twinkling lights string ----- */
+.lights {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  margin: 0 -20px 30px;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--gold);
+}
+
+.light {
+  width: 16px;
+  height: 22px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: twinkle 1.5s infinite ease-in-out;
+}
+
+.light.red {
+  background: #ff3b3b;
+  box-shadow: 0 0 14px 4px #ff3b3b;
+}
+
+.light.gold {
+  background: var(--gold);
+  box-shadow: 0 0 14px 4px var(--gold);
+}
+
+.light.white {
+  background: var(--white);
+  box-shadow: 0 0 14px 4px var(--white);
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+}
+
+/* ----- Team names ----- */
+.team-title {
+  font-size: 2.2rem;
+  color: var(--gold);
+  margin-bottom: 30px;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+.team-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.team-member {
+  width: 160px;
+  padding: 18px 10px;
+  background: var(--white);
+  color: var(--red);
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.team-member:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 28px rgba(255, 215, 0, 0.9);
+}
+
+.team-emoji {
+  display: block;
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.team-member p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+#team-message {
+  min-height: 1.6rem;
+  margin-top: 30px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+.team-end {
+  margin-top: 20px;
+  color: var(--white);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+  .team-member {
+    width: 130px;
+  }
+}
