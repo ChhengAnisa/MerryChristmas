@@ -18,3 +18,17 @@ function makeSnowflake() {
 for (let i = 0; i < 60; i++) {
   makeSnowflake();
 }
+
+// Button to turn the snow on and off
+const toggleButton = document.createElement("button");
+toggleButton.className = "snow-toggle";
+toggleButton.textContent = "Snow: ON \u2744";
+document.body.appendChild(toggleButton);
+
+let snowIsOn = true;
+
+toggleButton.addEventListener("click", function () {
+  snowIsOn = !snowIsOn;
+  snowBox.style.display = snowIsOn ? "block" : "none";
+  toggleButton.textContent = snowIsOn ? "Snow: ON \u2744" : "Snow: OFF";
+});

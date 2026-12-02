@@ -32,3 +32,26 @@
     transform: translateY(110vh) translateX(-30px) rotate(360deg);
   }
 }
+
+.snow-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 20;
+  pointer-events: auto;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: Georgia, serif;
+  color: #7a0012;
+  background: #f5c542;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b8901f;
+  transition: transform 0.2s;
+}
+
+.snow-toggle:hover {
+  transform: scale(1.08);
+}
