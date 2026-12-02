@@ -1,1 +1,64 @@
-﻿/* Countdown - Sum Sophorn */
+﻿/* ===== COUNTDOWN (Sum Sophorn) ===== */
+
+#countdown {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--dark-red), var(--red));
+  border-top: 4px solid var(--gold);
+  border-bottom: 4px solid var(--gold);
+}
+
+.countdown-title {
+  font-size: 2.2rem;
+  color: var(--gold);
+  margin-bottom: 30px;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+.countdown-boxes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.count-box {
+  width: 120px;
+  padding: 20px 10px;
+  background: var(--bright-red);
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+}
+
+.count-box span {
+  display: block;
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--white);
+}
+
+.count-box p {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+#countdown-message {
+  margin-top: 30px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+@media (max-width: 600px) {
+  .count-box {
+    width: 90px;
+  }
+  .count-box span {
+    font-size: 2.2rem;
+  }
+}
