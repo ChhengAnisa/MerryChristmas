@@ -45,3 +45,22 @@ title.addEventListener("click", function (event) {
     };
   }
 });
+
+// Add gentle mouse-driven parallax to the Santa illustration
+const hero = document.querySelector("#hero");
+const santaWrap = document.querySelector(".santa-wrap");
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  hero.addEventListener("mousemove", function (event) {
+    const bounds = hero.getBoundingClientRect();
+    const x = (event.clientX - (bounds.left + bounds.width / 2)) / bounds.width;
+    const y = (event.clientY - (bounds.top + bounds.height / 2)) / bounds.height;
+    santaWrap.style.setProperty("--santa-x", x * 14 + "px");
+    santaWrap.style.setProperty("--santa-y", y * 10 + "px");
+  });
+
+  hero.addEventListener("mouseleave", function () {
+    santaWrap.style.setProperty("--santa-x", "0px");
+    santaWrap.style.setProperty("--santa-y", "0px");
+  });
+}
