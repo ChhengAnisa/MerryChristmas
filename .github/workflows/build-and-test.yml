@@ -1,5 +1,8 @@
+# Workflow name: this is the name shown in the GitHub Actions tab
 name: Build and Test
 
+# When to run: every time someone pushes to main,
+# or opens a pull request into main
 on:
   push:
     branches: [main]
@@ -7,17 +10,23 @@ on:
     branches: [main]
 
 jobs:
+  # A job is a group of steps. This job is called build-and-test
   build-and-test:
+    # GitHub runs the job on a free Ubuntu (Linux) computer
     runs-on: ubuntu-latest
     steps:
+      # Step 1: download our project code onto that computer
       - name: Get the code
         uses: actions/checkout@v4
 
+      # Step 2: install Node.js version 22
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
+      # Step 3: test that index.html exists
+      # If the file is missing, this step fails and the run shows a red X
       - name: Check required files
         run: |
           test -f index.html
