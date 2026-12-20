@@ -25,9 +25,14 @@ jobs:
         with:
           node-version: 22
 
-      # Step 3: test that index.html exists
-      # If the file is missing, this step fails and the run shows a red X
-      - name: Check required files
-        run: |
-          test -f index.html
-          ls -la
+      # Step 3: install packages from package-lock.json
+      - name: Install packages
+        run: npm ci
+
+      # Step 4: build check (runs the "build" script in package.json)
+      - name: Build
+        run: npm run build
+
+      # Step 5: test check (runs the "test" script in package.json)
+      - name: Test
+        run: npm test
